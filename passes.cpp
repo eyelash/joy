@@ -314,7 +314,7 @@ public:
 	void print(printer::Context& context) const {
 		using namespace printer;
 		if (auto* e = as<IntLiteral>(expression)) {
-			print_impl(print_number(e->get_value()), context);
+			print_impl(number(e->get_value()), context);
 		}
 		else if (auto* e = as<StringLiteral>(expression)) {
 			print_impl(format("\"%\"", e->get_string()), context);
@@ -591,7 +591,7 @@ class Pass1 {
 				add_error(expression, "no matching function \"%\" found", name);
 			}
 			else {
-				add_error(expression, "% matching functions \"%\" found", printer::print_number(match_count), name);
+				add_error(expression, "% matching functions \"%\" found", printer::number(match_count), name);
 			}
 			return nullptr;
 		}
