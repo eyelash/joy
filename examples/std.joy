@@ -20,6 +20,7 @@ builtin func __builtin_joy_int_less_than_or_equal(lhs: Int(), rhs: Int()): Int()
 builtin func __builtin_joy_string_length(string: String()): Int();
 builtin func __builtin_joy_string_push(string: String(), character: Int()): String();
 builtin func __builtin_joy_string_concatenate(lhs: String(), rhs: String()): String();
+builtin func __builtin_joy_string_equal(lhs: String(), rhs: String()): Bool();
 builtin func __builtin_joy_putchar(c: Int()): Unit();
 builtin func __builtin_joy_debug_print(...arguments): Unit();
 
@@ -64,6 +65,7 @@ func not(bool: Bool()): Bool() => bool == 0;
 func length(string: String()): Int() => __builtin_joy_string_length(string);
 func push(string: String(), character: Int()): String() => __builtin_joy_string_push(string, character);
 func add(lhs: String(), rhs: String()): String() => __builtin_joy_string_concatenate(lhs, rhs);
+func equal(lhs: String(), rhs: String()): Bool() => __builtin_joy_string_equal(lhs, rhs);
 
 func putchar(c: Int()): Unit() => __builtin_joy_putchar(c);
 

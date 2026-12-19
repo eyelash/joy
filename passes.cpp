@@ -739,6 +739,17 @@ class Pass1 {
 			}
 			return new StringLiteral(concatenate(left->get_string(), right->get_string()));
 		}
+		else if (name == "__builtin_joy_string_equal") {
+			if (arguments.size() != 2) {
+				return Reference<Expression>();
+			}
+			StringLiteral* left = as<StringLiteral>(arguments[0]);
+			StringLiteral* right = as<StringLiteral>(arguments[1]);
+			if (left == nullptr || right == nullptr) {
+				return Reference<Expression>();
+			}
+			return new IntLiteral(left->get_string() == right->get_string());
+		}
 		else if (name == "__builtin_joy_putchar") {
 			if (arguments.size() != 1) {
 				return Reference<Expression>();
