@@ -698,6 +698,25 @@ public:
 	}
 };
 
+inline SignatureEntity* get_signature_entity(Entity* entity) {
+	if (BuiltinFunction* function = as<BuiltinFunction>(entity)) {
+		return function;
+	}
+	else if (Function* function = as<Function>(entity)) {
+		return function;
+	}
+	else if (BuiltinType* type = as<BuiltinType>(entity)) {
+		return type;
+	}
+	else if (Structure* structure = as<Structure>(entity)) {
+		return structure;
+	}
+	else if (Enumeration* enumeration = as<Enumeration>(entity)) {
+		return enumeration;
+	}
+	return nullptr;
+}
+
 template <class P, class I, class S, class = P> class PrintSeparated {
 	I first;
 	I last;
