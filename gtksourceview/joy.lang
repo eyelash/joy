@@ -24,7 +24,8 @@
 
 		<context id="keywords" style-ref="keyword">
 			<keyword>break</keyword>
-			<keyword>builtin</keyword>
+			<keyword>builtin_func</keyword>
+			<keyword>builtin_type</keyword>
 			<keyword>continue</keyword>
 			<keyword>else</keyword>
 			<keyword>enum</keyword>
@@ -38,7 +39,6 @@
 			<keyword>return</keyword>
 			<keyword>struct</keyword>
 			<keyword>switch</keyword>
-			<keyword>type</keyword>
 			<keyword>while</keyword>
 		</context>
 

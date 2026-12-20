@@ -1,28 +1,28 @@
-builtin type Type();
-builtin type Int();
-builtin type String();
-builtin type Tuple(...Types);
-builtin type Array(T: Type());
-builtin type Function(name: String(), ...arguments);
-builtin type EnumConstructor(type: Type(), tag: String());
+builtin_type Type();
+builtin_type Int();
+builtin_type String();
+builtin_type Tuple(...Types);
+builtin_type Array(T: Type());
+builtin_type Function(name: String(), ...arguments);
+builtin_type EnumConstructor(type: Type(), tag: String());
 
 func Unit(): Type() => Tuple();
 
-builtin func __builtin_joy_int_add(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_subtract(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_multiply(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_divide(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_remainder(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_equal(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_not_equal(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_less_than(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_int_less_than_or_equal(lhs: Int(), rhs: Int()): Int();
-builtin func __builtin_joy_string_length(string: String()): Int();
-builtin func __builtin_joy_string_push(string: String(), character: Int()): String();
-builtin func __builtin_joy_string_concatenate(lhs: String(), rhs: String()): String();
-builtin func __builtin_joy_string_equal(lhs: String(), rhs: String()): Bool();
-builtin func __builtin_joy_putchar(c: Int()): Unit();
-builtin func __builtin_joy_debug_print(...arguments): Unit();
+builtin_func __builtin_joy_int_add(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_subtract(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_multiply(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_divide(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_remainder(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_equal(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_not_equal(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_less_than(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_int_less_than_or_equal(lhs: Int(), rhs: Int()): Int();
+builtin_func __builtin_joy_string_length(string: String()): Int();
+builtin_func __builtin_joy_string_push(string: String(), character: Int()): String();
+builtin_func __builtin_joy_string_concatenate(lhs: String(), rhs: String()): String();
+builtin_func __builtin_joy_string_equal(lhs: String(), rhs: String()): Bool();
+builtin_func __builtin_joy_putchar(c: Int()): Unit();
+builtin_func __builtin_joy_debug_print(...arguments): Unit();
 
 func Bool(): Type() => Int();
 

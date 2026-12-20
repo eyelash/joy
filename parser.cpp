@@ -682,27 +682,21 @@ using BuiltinFunctionCollector = MapCollector<EntityMapper<BuiltinFunction>, Tup
 
 using BuiltinTypeCollector = MapCollector<EntityMapper<BuiltinType>, TupleCollector<std::string, std::vector<Argument>, Reference<Expression>>>;
 
-constexpr auto builtin = sequence(
-	keyword("builtin"),
+constexpr auto builtin_function = collect<BuiltinFunctionCollector>(sequence(
+	keyword("builtin_func"),
 	whitespace,
-	choice(
-		collect<BuiltinFunctionCollector>(sequence(
-			keyword("func"),
-			whitespace,
-			signature,
-			whitespace,
-			expect(";")
-		)),
-		collect<BuiltinTypeCollector>(sequence(
-			keyword("type"),
-			whitespace,
-			signature,
-			whitespace,
-			expect(";")
-		)),
-		error("invalid builtin")
-	)
-);
+	signature,
+	whitespace,
+	expect(";")
+));
+
+constexpr auto builtin_type = collect<BuiltinTypeCollector>(sequence(
+	keyword("builtin_type"),
+	whitespace,
+	signature,
+	whitespace,
+	expect(";")
+));
 
 constexpr auto program = sequence(
 	whitespace,
@@ -713,7 +707,8 @@ constexpr auto program = sequence(
 			function,
 			structure,
 			enumeration,
-			builtin,
+			builtin_function,
+			builtin_type,
 			error("expected a toplevel declaration")
 		),
 		whitespace
